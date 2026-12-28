@@ -72,7 +72,7 @@ body{overflow-x:clip}
 .identity-name,.identity-meta{position:relative;z-index:1}
 .hero-signature{display:block;position:absolute;left:calc(var(--profile-aside) + var(--profile-gap) + clamp(110px,12vw,148px));right:auto;top:calc(50% - 42px);width:clamp(280px,26vw,340px);height:auto;transform:translateY(-50%);opacity:.4;pointer-events:none;user-select:none;z-index:0}
 @media(min-width:1000px) and (max-width:1150px){.hero-signature{width:265px;top:calc(50% - 42px)}}
-@media(max-width:999px){.hero-signature{position:static;left:auto;right:auto;top:auto;transform:none;grid-column:1/-1;grid-row:3;justify-self:end;width:min(48%,220px)}}
+@media(max-width:999px){.hero-signature{--signature-width:min(100%,clamp(112px,36vw,190px));position:absolute;grid-column:2 / 3;grid-row:1 / 2;left:max(0px,min(calc(100% - var(--signature-width)),clamp(76px,24vw,112px)));right:auto;top:calc(50% + 14px);width:var(--signature-width);transform:translateY(-50%)}}
 
 /* Writing guides reveal only the original signature fill; no black rectangle or changed outline. */
 .signature-pen-guide{stroke-dasharray:1000;stroke-dashoffset:0}
