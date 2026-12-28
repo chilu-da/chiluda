@@ -83,7 +83,7 @@ body{overflow-x:clip}
 .lyric-playing:focus-within .hero-signature .signature-ink,.lyric-playing:focus-visible .hero-signature .signature-ink{mask:none}
 @media(prefers-reduced-motion:reduce),(forced-colors:active){.hero-signature .signature-ink{mask:none!important}.signature-pen-guide{animation:none!important;stroke-dashoffset:0!important}}
 
-/* Earlier whole-element entrance for non-heading text and images, never on a heading's ancestor. */
+/* Earlier whole-element entrance for text and images; each work card enters as one. */
 .whole-enter{--whole-x:-110px;--whole-angle:-9deg;--whole-card-angle:-64deg;--whole-tilt:-12deg;--whole-delay:0ms}
 .whole-enter.whole-right{--whole-x:110px;--whole-angle:9deg;--whole-card-angle:64deg;--whole-tilt:12deg}
 .whole-delay-90{--whole-delay:90ms}.whole-delay-180{--whole-delay:180ms}.whole-delay-270{--whole-delay:270ms}
@@ -142,8 +142,8 @@ document.addEventListener('focusin',e=>{if(toggle.getAttribute('aria-expanded')=
 const reveal=[...document.querySelectorAll('.reveal')],identity=document.querySelector('.identity');
 const clamp=v=>Math.min(1,Math.max(0,v));
 const played=new WeakSet(),lineProgress=new WeakMap(),activeLyrics=new Map();
-const lyricTargets='h1.name,h2.page-title,.work h3';
-const wholeTargets='.avatar,.alias,.identity-meta,.work-logo,.development-tools,.profile-list > li,.external-link';
+const lyricTargets='h1.name,h2.page-title';
+const wholeTargets='.avatar,.alias,.identity-meta,.work,.development-tools,.profile-list > li,.external-link';
 const directions=[[0,-1],[0,1],[-1,0],[1,0]];
 let segmenter=null,scheduled=false,introPlayed=false,pendingIntro=false,motionPrepareReady=document.visibilityState==='visible',motionReady=false,motionStartQueued=false;const waitingStarts=[];
 try{if(typeof Intl.Segmenter==='function')segmenter=new Intl.Segmenter('ja',{granularity:'grapheme'})}catch{}
@@ -379,7 +379,7 @@ function prepareLyrics(el,deadline,counter,bodyIndex){
   try{
     const whole=el.matches(wholeTargets)?[el]:[...el.querySelectorAll(wholeTargets)];
     for(const target of whole){
-      const mode=target.matches('.avatar')?'whole-avatar':target.matches('.alias')?'whole-alias':target.matches('.identity-meta')?'whole-info':target.matches('.work-logo')?'whole-card':'whole-dramatic';
+      const mode=target.matches('.avatar')?'whole-avatar':target.matches('.alias')?'whole-alias':target.matches('.identity-meta')?'whole-info':target.matches('.work')?'whole-card':'whole-dramatic';
       const originalIndex=Math.max(0,reveal.indexOf(el));
       const classes=['whole-enter',originalIndex%2?'whole-right':'whole-left','whole-delay-'+Math.min(bodyIndex*90,270),mode];
       target.classList.add(...classes);wholeNodes.push({target,classes});
