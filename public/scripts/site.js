@@ -13,7 +13,7 @@ const played=new WeakSet(),lineProgress=new WeakMap(),activeLyrics=new Map();
 const lyricTargets='h1.name,h2.page-title';
 const wholeTargets='.avatar,.alias,.identity-meta,.work,.development-tools,.profile-list > li,.external-link';
 const directions=[[0,-1],[0,1],[-1,0],[1,0]];
-let segmenter=null,scheduled=false,introPlayed=false,pendingIntro=false,motionPrepareReady=false,fontsReady=!document.fonts,motionReady=false,motionStartQueued=false;const waitingStarts=[];
+let segmenter=null,scheduled=false,introPlayed=false,pendingIntro=false,motionPrepareReady=false,fontsReady=!document.fonts,fontWaitExpired=false,motionReady=false,motionStartQueued=false;const waitingStarts=[];
 try{if(typeof Intl.Segmenter==='function')segmenter=new Intl.Segmenter('ja',{granularity:'grapheme'})}catch{}
 function layoutTop(el){let y=0;for(let n=el;n;n=n.offsetParent)y+=n.offsetTop;return y}
 // Raster skeleton analysis: stroke-like branches of the current font, not a stroke-order dictionary.
@@ -242,7 +242,7 @@ function restoreLyrics(el){
 function prepareLyrics(el,deadline,counter,bodyIndex){
   if(played.has(el))return null;
   played.add(el);
-  if(reduced.matches||matchMedia('(forced-colors: active)').matches||!segmenter||el.contains(document.activeElement))return null;
+  if(fontWaitExpired||reduced.matches||matchMedia('(forced-colors: active)').matches||!segmenter||el.contains(document.activeElement))return null;
   const nodes=[],glyphs=[],morphs=[],wholeNodes=[],targets=el.matches(lyricTargets)?[el]:[...el.querySelectorAll(lyricTargets)];
   try{
     const whole=el.matches(wholeTargets)?[el]:[...el.querySelectorAll(wholeTargets)];
@@ -371,7 +371,21 @@ function scheduleInitialMotion(){
 window.addEventListener('load',scheduleInitialMotion,{once:true});
 document.addEventListener('visibilitychange',scheduleInitialMotion);
 initializeMotion();
-if(document.fonts)document.fonts.load('500 60px Jost','Chiluda').catch(()=>{}).finally(()=>{fontsReady=true;scheduleInitialMotion();scheduleUpdate()});
+if(document.fonts){
+  // Canvas stroke layers must sample the same font as the restored Japanese text.
+  const japanese=(document.body.textContent||'').match(/[\u3000-\u30ff\u31f0-\u31ff\u3400-\u9fff\uff00-\uffef]/g)?.join('')||'日本語';
+  const headings=[...document.querySelectorAll(lyricTargets)].map(el=>el.textContent).join(' ');
+  const loaded=Promise.allSettled([
+    document.fonts.load('500 60px Jost','Chiluda'),
+    document.fonts.load('400 16px "Zen Kaku Gothic New"',japanese),
+    document.fonts.load('500 40px "Zen Kaku Gothic New"',headings+' '+japanese)
+  ]).then(()=>document.fonts.ready);
+  // A slow or unavailable font must never trap text in its pre-animation state.
+  let timer;
+  const timeout=new Promise(resolve=>{timer=setTimeout(()=>{fontWaitExpired=true;resolve()},3000)});
+  Promise.race([loaded,timeout]).catch(()=>{}).finally(()=>{clearTimeout(timer);fontsReady=true;scheduleInitialMotion();scheduleUpdate()});
+  loaded.then(()=>{fontWaitExpired=false;scheduleUpdate()}).catch(()=>{});
+}
 scheduleInitialMotion();
 reduced.addEventListener('change',()=>{initializeMotion();scheduleUpdate()});
 window.addEventListener('scroll',scheduleUpdate,{passive:true});

@@ -15,3 +15,22 @@ const png = read('og-chiluda.png');
 assert.equal(png.readUInt32BE(16), 1200);
 assert.equal(png.readUInt32BE(20), 630);
 console.log('Portfolio metadata, images and links verified.');
+
+// Ensure the local Japanese WOFF2 subsets cover every Japanese character on the
+// current portfolio, including scripted labels; keep Jost first for English.
+const style = read('styles/site.css').toString();
+assert(style.includes('font-family:"Jost","Zen Kaku Gothic New","Noto Sans JP"'));
+const zenFaces = [...style.matchAll(/@font-face\{font-family:"Zen Kaku Gothic New";src:url\("\/([^"]+)"\) format\("woff2"\);font-style:normal;font-weight:(\d+);font-display:swap;unicode-range:([^}]+)\}/g)];
+assert.deepEqual(zenFaces.map(m => m[2]), ['400','500']);
+const corpus = html + read('scripts/site.js').toString() + style;
+const japanese = [...new Set([...corpus].filter(c => c.codePointAt(0) >= 0x3000))];
+for (const [,fontPath,weight,range] of zenFaces) {
+  assert(read(fontPath).subarray(0,4).equals(Buffer.from('wOF2')), fontPath);
+  const intervals = range.split(',').map(r => {const [a,b=a] = r.slice(2).split('-').map(x => parseInt(x,16));return [a,b]});
+  for (const c of japanese) {
+    const cp = c.codePointAt(0);
+    assert(intervals.some(([a,b]) => a<=cp && cp<=b), 'Missing Japanese character '+c+' (U+'+cp.toString(16).toUpperCase()+', weight '+weight+'). Run python scripts/subset-zen-kaku.py /path/to/ofl/zenkakugothicnew');
+  }
+}
+assert(read('fonts/ZenKakuGothicNew-OFL.txt').toString().includes('SIL Open Font License, Version 1.1'));
+console.log('Local Japanese font coverage verified.');
