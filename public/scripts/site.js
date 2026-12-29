@@ -10,10 +10,10 @@ document.addEventListener('focusin',e=>{if(toggle.getAttribute('aria-expanded')=
 const reveal=[...document.querySelectorAll('.reveal')],identity=document.querySelector('.identity');
 const clamp=v=>Math.min(1,Math.max(0,v));
 const played=new WeakSet(),lineProgress=new WeakMap(),activeLyrics=new Map();
-const lyricTargets='h2.page-title';
-const wholeTargets='.avatar,.alias,.name,.identity-meta,.work,.development-tools,.profile-list > li,.external-link';
+const lyricTargets='h1.name,h2.page-title';
+const wholeTargets='.avatar,.alias,.identity-meta,.work,.development-tools,.profile-list > li,.external-link';
 const directions=[[0,-1],[0,1],[-1,0],[1,0]];
-let segmenter=null,scheduled=false,introPlayed=false,pendingIntro=false,motionPrepareReady=document.visibilityState==='visible',motionReady=false,motionStartQueued=false;const waitingStarts=[];
+let segmenter=null,scheduled=false,introPlayed=false,pendingIntro=false,motionPrepareReady=false,fontsReady=!document.fonts,motionReady=false,motionStartQueued=false;const waitingStarts=[];
 try{if(typeof Intl.Segmenter==='function')segmenter=new Intl.Segmenter('ja',{granularity:'grapheme'})}catch{}
 function layoutTop(el){let y=0;for(let n=el;n;n=n.offsetParent)y+=n.offsetTop;return y}
 // Raster skeleton analysis: stroke-like branches of the current font, not a stroke-order dictionary.
@@ -355,7 +355,7 @@ function updateCurrent(){
 }
 function scheduleUpdate(){if(!scheduled){scheduled=true;requestAnimationFrame(updateCurrent)}}
 function scheduleInitialMotion(){
-  if(document.visibilityState!=='visible')return;
+  if(!fontsReady||document.visibilityState!=='visible')return;
   if(!motionPrepareReady){motionPrepareReady=true;scheduleUpdate()}
   if(motionReady||motionStartQueued||document.readyState!=='complete')return;
   motionStartQueued=true;
@@ -371,6 +371,7 @@ function scheduleInitialMotion(){
 window.addEventListener('load',scheduleInitialMotion,{once:true});
 document.addEventListener('visibilitychange',scheduleInitialMotion);
 initializeMotion();
+if(document.fonts)document.fonts.load('500 60px Jost','Chiluda').catch(()=>{}).finally(()=>{fontsReady=true;scheduleInitialMotion();scheduleUpdate()});
 scheduleInitialMotion();
 reduced.addEventListener('change',()=>{initializeMotion();scheduleUpdate()});
 window.addEventListener('scroll',scheduleUpdate,{passive:true});
