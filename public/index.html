@@ -27,7 +27,25 @@
 <meta name="twitter:image:alt" content="Chiludaのロゴタイプと手書きの署名。Web Development / UI Design / Video Production">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://chilu.dev/#website","url":"https://chilu.dev/","name":"Chiluda","inLanguage":"ja","author":{"@id":"https://chilu.dev/#chiluda"}},{"@type":"ProfilePage","@id":"https://chilu.dev/#profile","url":"https://chilu.dev/","name":"Chiluda","description":"Webアプリ開発・UIデザイン・映像制作に取り組むChiluda（ちるだ）のポートフォリオです。Plot、UI Library、ReReciteなどの作品を、実際に使えるリンクとともに紹介しています。","inLanguage":"ja","isPartOf":{"@id":"https://chilu.dev/#website"},"mainEntity":{"@id":"https://chilu.dev/#chiluda"}},{"@type":"Person","@id":"https://chilu.dev/#chiluda","name":"Chiluda","alternateName":"ちるだ","url":"https://chilu.dev/","sameAs":["https://github.com/chilu-da","https://x.com/chillu_da","https://note.com/chilu_da"]}]}</script>
 <link rel="preload" href="/fonts/Jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles/site.css">
+<script id="motion-bootstrap">
+(() => {
+  const root = document.documentElement;
+  if (matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)').matches) return;
+  root.dataset.motion = 'boot';
+  // If the external script is slow, unavailable, or fails, show the natural layout once.
+  const release = () => { root.dataset.motion = 'fallback'; };
+  setTimeout(() => { if (root.dataset.motion === 'boot') release(); }, 3000);
+  window.addEventListener('error', event => { if (event instanceof ErrorEvent) release(); });
+  document.addEventListener('error', event => {
+    if (event.target instanceof HTMLScriptElement && event.target.getAttribute('src')?.startsWith('/scripts/site.js')) release();
+  }, true);
+  window.addEventListener('unhandledrejection', release);
+  document.addEventListener('focusin', event => {
+    if (root.dataset.motion === 'boot') event.target.closest?.('.reveal,.identity')?.classList.add('motion-visible');
+  });
+})();
+</script>
+<link rel="stylesheet" href="/styles/site.css?v=motion16">
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon-b2c309be63.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-b2c309be63-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-b2c309be63-32.png">
@@ -57,5 +75,5 @@
 <a class="external-link reveal" href="https://note.com/chilu_da" target="_blank" rel="noopener noreferrer"><span><strong>note</strong><small>note.com/chilu_da</small></span><span class="link-icon" aria-hidden="true">↗</span></a></div></section>
 </main>
 <footer class="shell site-credit"><small>© 2026 Chiluda</small></footer>
-<script src="/scripts/site.js"></script>
+<script src="/scripts/site.js?v=motion16"></script>
 </body></html>

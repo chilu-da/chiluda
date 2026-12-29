@@ -10,6 +10,8 @@ document.addEventListener('focusin',e=>{if(toggle.getAttribute('aria-expanded')=
 const reveal=[...document.querySelectorAll('.reveal')],identity=document.querySelector('.identity');
 const clamp=v=>Math.min(1,Math.max(0,v));
 const played=new WeakSet(),lineProgress=new WeakMap(),activeLyrics=new Map();
+const motionRoot=document.documentElement,bootOptedIn=motionRoot.dataset.motion==='boot',forced=matchMedia('(forced-colors: active)');
+const motionAllowed=()=>bootOptedIn&&motionRoot.dataset.motion!=='fallback'&&!reduced.matches&&!forced.matches;
 const lyricTargets='h1.name,h2.page-title';
 const wholeTargets='.avatar,.alias,.identity-meta,.work,.development-tools,.profile-list > li,.external-link';
 const directions=[[0,-1],[0,1],[-1,0],[1,0]];
@@ -238,11 +240,12 @@ function restoreLyrics(el){
     activeLyrics.delete(el);
   }
   el.classList.remove('lyric-playing','lyric-waiting');
+  el.classList.add('motion-visible');
 }
 function prepareLyrics(el,deadline,counter,bodyIndex){
   if(played.has(el))return null;
   played.add(el);
-  if(fontWaitExpired||reduced.matches||matchMedia('(forced-colors: active)').matches||!segmenter||el.contains(document.activeElement))return null;
+  if(!motionAllowed()||fontWaitExpired||el.classList.contains('motion-visible')||!segmenter||el.contains(document.activeElement))return null;
   const nodes=[],glyphs=[],morphs=[],wholeNodes=[],targets=el.matches(lyricTargets)?[el]:[...el.querySelectorAll(lyricTargets)];
   try{
     const whole=el.matches(wholeTargets)?[el]:[...el.querySelectorAll(wholeTargets)];
@@ -303,14 +306,14 @@ function prepareLyrics(el,deadline,counter,bodyIndex){
 }
 function playBatch(roots){
   const deadline=performance.now()+400,ready=[],counter={i:0};
-  for(const [index,el] of roots.entries()){const bodyIndex=el===identity?0:Math.max(0,index-(roots[0]===identity?1:0));const active=prepareLyrics(el,deadline,counter,bodyIndex);if(active)ready.push(active)}
+  for(const [index,el] of roots.entries()){const bodyIndex=el===identity?0:Math.max(0,index-(roots[0]===identity?1:0));const active=prepareLyrics(el,deadline,counter,bodyIndex);if(active)ready.push(active);else restoreLyrics(el)}
   // Present prepared pieces in their initial positions before starting the shared motion.
   // The two frame boundary does not stagger any glyph; every CSS animation delay is still zero.
   for(const active of ready){
     const {el}=active;
     active.timer=setTimeout(()=>{if(activeLyrics.get(el)===active)restoreLyrics(el)},5000);
     activeLyrics.set(el,active);
-    el.classList.add('lyric-playing','lyric-waiting');
+    el.classList.add('lyric-playing','lyric-waiting','motion-visible');
   }
   if(!ready.length)return;
   const start=()=>{
@@ -324,17 +327,27 @@ function playBatch(roots){
   else if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>requestAnimationFrame(start));else start();
 }
 function initializeMotion(){
-  if(reduced.matches){
-    introPlayed=true;pendingIntro=false;restoreLyrics(identity);
+  if(!motionAllowed()){
+    introPlayed=true;pendingIntro=false;played.add(identity);restoreLyrics(identity);
     sections.forEach(el=>{lineProgress.set(el,1);el.style.setProperty('--line-reveal','1')});
-    reveal.forEach(el=>{played.add(el);restoreLyrics(el)});return;
+    reveal.forEach(el=>{played.add(el);restoreLyrics(el)});
+    if(motionRoot.dataset.motion==='boot'||motionRoot.dataset.motion==='active')motionRoot.dataset.motion='fallback';
+    return;
   }
-  if(!introPlayed){introPlayed=true;pendingIntro=!location.hash||location.hash==='#home'}
+  if(!introPlayed){
+    introPlayed=true;pendingIntro=!location.hash||location.hash==='#home';
+    // A direct hash is a navigation destination, not a previously unseen intro.
+    if(!pendingIntro){
+      played.add(identity);restoreLyrics(identity);
+      const target=sections.find(el=>'#'+el.id===location.hash||'#'+el.getAttribute('aria-labelledby')===location.hash);
+      if(target)for(const el of reveal)if(target.contains(el)){played.add(el);restoreLyrics(el)}
+    }
+  }
 }
 function updateCurrent(){
   scheduled=false;
   const vh=innerHeight,y=Math.max(0,scrollY),line=Math.min(vh*.38,320);let current=sections[0];
-  if(motionPrepareReady&&!reduced.matches){
+  if(motionPrepareReady&&motionAllowed()){
     const entering=[];
     for(const el of reveal){
       if(played.has(el))continue;
@@ -345,7 +358,7 @@ function updateCurrent(){
   }
   for(const section of sections){
     const top=layoutTop(section)-y;if(top<=line)current=section;
-    if(section!==sections[0]&&!reduced.matches){
+    if(section!==sections[0]&&motionAllowed()){
       const progress=Math.max(lineProgress.get(section)||0,clamp((vh-top)/(vh*.65)));
       lineProgress.set(section,progress);section.style.setProperty('--line-reveal',(progress*progress*(3-2*progress)).toFixed(3));
     }
@@ -355,9 +368,12 @@ function updateCurrent(){
 }
 function scheduleUpdate(){if(!scheduled){scheduled=true;requestAnimationFrame(updateCurrent)}}
 function scheduleInitialMotion(){
-  if(!fontsReady||document.visibilityState!=='visible')return;
+  if(!fontsReady||!motionAllowed()||document.visibilityState!=='visible'||document.readyState==='loading')return;
+  // Claim the bootstrap only when the font/layout prerequisites are ready.
+  // This bounds the total startup wait even when both JS and fonts are slow.
+  if(motionRoot.dataset.motion==='boot')motionRoot.dataset.motion='active';
   if(!motionPrepareReady){motionPrepareReady=true;scheduleUpdate()}
-  if(motionReady||motionStartQueued||document.readyState!=='complete')return;
+  if(motionReady||motionStartQueued)return;
   motionStartQueued=true;
   const ready=()=>{
     motionStartQueued=false;
@@ -369,6 +385,7 @@ function scheduleInitialMotion(){
   if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>requestAnimationFrame(ready));else ready();
 }
 window.addEventListener('load',scheduleInitialMotion,{once:true});
+document.addEventListener('DOMContentLoaded',scheduleInitialMotion,{once:true});
 document.addEventListener('visibilitychange',scheduleInitialMotion);
 initializeMotion();
 if(document.fonts){
@@ -388,6 +405,7 @@ if(document.fonts){
 }
 scheduleInitialMotion();
 reduced.addEventListener('change',()=>{initializeMotion();scheduleUpdate()});
+forced.addEventListener('change',()=>{initializeMotion();scheduleUpdate()});
 window.addEventListener('scroll',scheduleUpdate,{passive:true});
 window.addEventListener('resize',scheduleUpdate);
 window.addEventListener('pageshow',()=>{scheduleInitialMotion();scheduleUpdate()});

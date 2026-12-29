@@ -97,3 +97,18 @@ body{overflow-x:clip}
 .lyric-playing:focus-within .whole-enter,.lyric-playing:focus-visible .whole-enter,.lyric-playing.whole-enter:focus-within,.lyric-playing.whole-enter:focus-visible{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}
 @media(prefers-reduced-motion:reduce),(forced-colors:active){.whole-enter{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}}
 .site-credit{padding-bottom:max(28px,env(safe-area-inset-bottom));color:var(--muted);font-size:13px}
+
+
+/* Hold the unplayed first frame without changing the natural layout. The head
+   bootstrap is opt-in, so JS-disabled and failed loads never hide the content. */
+html:is([data-motion="boot"],[data-motion="active"]) :is(.reveal,.identity):not(.motion-visible):not(:focus-within){opacity:0;pointer-events:none}
+html:is([data-motion="boot"],[data-motion="active"]) .section+.section::before{transform:scaleX(var(--line-reveal,0))}
+html[data-motion="fallback"] .lyric-fragmented{color:inherit!important}
+html[data-motion="fallback"] .lyric-piece{display:none!important;animation:none!important}
+html[data-motion="fallback"] .whole-enter{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}
+html[data-motion="fallback"] .hero-signature .signature-ink{mask:none!important}
+html[data-motion="fallback"] .section+.section::before{transform:none!important}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){
+  html:is([data-motion="boot"],[data-motion="active"]) :is(.reveal,.identity){opacity:1!important;pointer-events:auto}
+  html:is([data-motion="boot"],[data-motion="active"]) .section+.section::before{transform:none!important}
+}
