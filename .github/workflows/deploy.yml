@@ -1,0 +1,45 @@
+name: Deploy portfolio
+on:
+  push:
+    branches: [main]
+    paths:
+      - public/**
+      - wrangler.jsonc
+      - package.json
+      - package-lock.json
+      - scripts/check.mjs
+      - .github/workflows/deploy.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: chiluda-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run check
+      - name: Publish this version to the existing Worker
+        run: |
+          tag="gh-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          npx --no-install wrangler versions upload --tag "$tag" --message "GitHub commit ${GITHUB_SHA}"
+          npx --no-install wrangler versions deploy --version-tag "$tag" --percentage 100 --yes --message "GitHub commit ${GITHUB_SHA}"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CHILUDA_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Verify public files
+        run: |
+          for file in robots.txt sitemap.xml og-chiluda.png styles/site.css scripts/site.js; do
+            curl --fail --silent --show-error --retry 3 "https://chilu.dev/${file}?rev=${GITHUB_SHA}" -o /tmp/published-file
+            cmp "public/${file}" /tmp/published-file
+          done
