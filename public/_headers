@@ -6,3 +6,7 @@
   Content-Type: application/xml; charset=UTF-8
 /robots.txt
   Content-Type: text/plain; charset=UTF-8
+/favicon-b2c309be63.svg
+  Content-Type: image/svg+xml
+/favicon-b2c309be63.ico
+  Content-Type: image/x-icon
