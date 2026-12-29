@@ -93,3 +93,8 @@ body{overflow-x:clip}
 .lyric-playing:focus-within .whole-enter,.lyric-playing:focus-visible .whole-enter,.lyric-playing.whole-enter:focus-within,.lyric-playing.whole-enter:focus-visible{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}
 @media(prefers-reduced-motion:reduce),(forced-colors:active){.whole-enter{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}}
 .site-credit{padding-bottom:max(28px,env(safe-area-inset-bottom));color:var(--muted);font-size:13px}
+
+/* Use the supplied vector wordmark at each brand-title placement. */
+.wordmark img,.name img{display:block;max-width:100%;height:auto}
+.wordmark img{width:4em}
+.name img{width:3.8em}

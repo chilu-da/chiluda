@@ -10,8 +10,8 @@ document.addEventListener('focusin',e=>{if(toggle.getAttribute('aria-expanded')=
 const reveal=[...document.querySelectorAll('.reveal')],identity=document.querySelector('.identity');
 const clamp=v=>Math.min(1,Math.max(0,v));
 const played=new WeakSet(),lineProgress=new WeakMap(),activeLyrics=new Map();
-const lyricTargets='h1.name,h2.page-title';
-const wholeTargets='.avatar,.alias,.identity-meta,.work,.development-tools,.profile-list > li,.external-link';
+const lyricTargets='h2.page-title';
+const wholeTargets='.avatar,.alias,.name,.identity-meta,.work,.development-tools,.profile-list > li,.external-link';
 const directions=[[0,-1],[0,1],[-1,0],[1,0]];
 let segmenter=null,scheduled=false,introPlayed=false,pendingIntro=false,motionPrepareReady=document.visibilityState==='visible',motionReady=false,motionStartQueued=false;const waitingStarts=[];
 try{if(typeof Intl.Segmenter==='function')segmenter=new Intl.Segmenter('ja',{granularity:'grapheme'})}catch{}
