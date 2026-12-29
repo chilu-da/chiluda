@@ -1,2 +1,4 @@
-ポートフォリオサイト。
-Link: chilu.dev
+Chiludaのポートフォリオサイト
+
+
+Link: https://chilu.dev
