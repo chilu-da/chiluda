@@ -36,18 +36,15 @@ for w in works:
     caption = escape(w.get("previewCaption") or "")
     alt = caption or f'{title}の公開画面'
     note = f'<figcaption>{caption}</figcaption>' if caption else ''
-    dt = w.get('releaseDate')
+    # Public is a date evidenced by publication records, not necessarily the
+    # original launch date. Keep the supporting source and basis in works.json.
+    dt = w.get('releaseDate') or w.get('verifiedPublicDate')
+    origin = w.get('releaseSource') if w.get('releaseDate') else w.get('verifiedPublicSource')
+    assert dt and date.fromisoformat(dt) and origin, slug
+    url(origin)
     status = w.get("status")
-    assert status in ('Stable','Experimental',None)
-    stamp = (f'<time datetime="{dt}">{dt.replace("-",".")}</time>' if dt and date.fromisoformat(dt) else '未確認')
-    if dt and w.get("releaseSource"):
-        stamp = f'<a class="source" href="{url(w["releaseSource"])}">{stamp}</a>'
-    verified = w.get('verifiedPublicDate')
-    datefact = ''
-    if not dt and verified:
-        date.fromisoformat(verified)
-        basis = escape(w.get('verifiedPublicBasis') or '配信記録')
-        datefact = f'<div><dt>公開確認日</dt><dd><a class="source" href="{url(w["verifiedPublicSource"])}" title="{basis}"><time datetime="{verified}">{verified.replace("-",".")}</time></a></dd></div>'
+    assert status in ('Stable','Experimental'), slug
+    stamp = f'<time datetime="{dt}">{dt.replace("-", "/")}</time>'
     readme = w.get("readme") or ""
     desc = escape((' '.join(readme.split()) or f'{w["name"]}の作品詳細・プレビュー。')[:160],quote=True)
     if readme:
@@ -55,8 +52,8 @@ for w in works:
         excerpt = '<blockquote>'+''.join('<p>'+escape(p.strip())+'</p>' for p in readme.strip().split('\n\n') if p.strip())+'</blockquote>'
     else:
         excerpt = '<p class="unavailable">公開されているREADMEの紹介文はありません。</p>'
-    readmelink = f'<a class="source" href="{url(w["readmeUrl"])}">READMEを読む <span aria-hidden="true">↗</span></a>' if w.get("readmeUrl") else ''
-    state = f'<span class="state {status.lower()}" lang="en">{status}</span>' if status else '未確認'
+    readmelink = f'<a class="source" href="{url(w["readmeUrl"])}">READMEを読む <span aria-hidden="true">&gt;</span></a>' if w.get("readmeUrl") else ''
+    state = f'<span class="state" lang="en">{status}</span>'
     html = f'''<!doctype html>
 <html lang="ja" data-theme="dark"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -65,15 +62,15 @@ for w in works:
 <link rel="canonical" href="{canonical}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Chiluda"><meta property="og:url" content="{canonical}"><meta property="og:title" content="{title} | Chiluda"><meta property="og:description" content="{desc}"><meta property="og:image" content="https://chilu.dev{preview}"><meta property="og:image:alt" content="{title}の画面">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://chilu.dev{preview}">
-<link rel="stylesheet" href="/styles/site.css?v=works17"><link rel="stylesheet" href="/styles/work.css?v=1">
+<link rel="stylesheet" href="/styles/site.css?v=works17"><link rel="stylesheet" href="/styles/work.css?v=18">
 {icons}
 </head><body><main class="work-detail">
-<nav aria-label="作品ナビゲーション"><a class="back-link" href="/#work-{slug}" data-work-back><span aria-hidden="true">←</span> Works</a></nav>
+<nav aria-label="作品ナビゲーション"><a class="back-link" href="/#work-{slug}" data-work-back>Works <span aria-hidden="true">&gt;</span></a></nav>
 <h1>{title}</h1>
 <figure class="work-preview"><img src="{preview}" alt="{alt}" fetchpriority="high" decoding="async">{note}</figure>
-<dl class="work-facts"><div><dt>初公開日</dt><dd>{stamp}</dd></div>{datefact}<div><dt>分類</dt><dd>{state}</dd></div></dl>
-<section class="work-excerpt" aria-labelledby="readme"><h2 id="readme" lang="en">README</h2>{excerpt}{readmelink}</section>
-<a class="visit" href="{link}">作品を開く <span aria-hidden="true">↗</span></a>
+<div class="work-facts"><span class="public-date" lang="en">Public / {stamp}</span>{state}</div>
+<div class="work-excerpt">{excerpt}{readmelink}</div>
+<a class="visit" href="{link}">作品を開く <span aria-hidden="true">&gt;</span></a>
 </main><script defer src="/scripts/work-nav.js?v=1"></script></body></html>
 '''
     write(public / dest.lstrip('/') / 'index.html',html)

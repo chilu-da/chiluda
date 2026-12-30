@@ -33,6 +33,11 @@ for (const work of works) {
   assert(read('sitemap.xml').includes('https://chilu.dev'+route));
   const img=read('images/previews/'+work.slug+'.webp');
   assert.equal(img.subarray(8,12).toString(),'WEBP');
+  const stamp=work.releaseDate||work.verifiedPublicDate;
+  assert(detail.includes('Public / <time datetime="'+stamp+'">'+stamp.replaceAll('-', '/')+'</time>'));
+  assert(detail.includes('<span class="state" lang="en">'+work.status+'</span>'));
+  assert(!/初公開日|公開確認日|<dt>分類<\/dt>|<h2[^>]*>README<\/h2>|[←→↗›]/.test(detail));
+  assert.equal((detail.match(/aria-hidden="true">&gt;<\/span>/g)||[]).length,3);
   detailText+=detail;
 }
 const corpus = detailText + html + read('scripts/site.js').toString() + style;
