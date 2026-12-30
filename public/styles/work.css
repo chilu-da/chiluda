@@ -8,6 +8,6 @@
 .work-facts{margin:clamp(22px,3vw,36px) 0 0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;font-size:17px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .public-date,.state{color:var(--muted)}
 .work-excerpt{max-width:75ch;margin-block:clamp(18px,3vw,30px) 22px}.work-excerpt blockquote{margin:0;line-height:1.9}.work-excerpt p{margin:0 0 .6em}.work-excerpt .source,.unavailable{color:var(--muted)}.source:hover{text-decoration:underline}
-.visit{display:inline-flex;align-items:center;gap:1em;min-height:48px;padding:8px 22px;border-radius:8px;background:var(--fg);color:var(--bg);font-weight:500}.visit:hover{background:var(--accent)}
+.visit{display:inline-flex;align-items:center;gap:1em;min-height:48px;padding:8px 22px;border-radius:8px;background:var(--fg);color:var(--bg);font-weight:500}.visit:hover{background:var(--accent);color:var(--accent-ink)}
 @media(min-width:700px){.work-detail{padding-inline:44px}}
 @media(forced-colors:active){.visit{border:1px solid ButtonText}}

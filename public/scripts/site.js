@@ -5,7 +5,7 @@ function setOpen(open){toggle.setAttribute('aria-expanded',String(open));toggle.
 toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));
 scrim.addEventListener('click',()=>{setOpen(false);toggle.focus()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){setOpen(false);toggle.focus()}});
-anchors.forEach(a=>a.addEventListener('click',()=>{const section=document.querySelector(a.getAttribute('href'));setOpen(false);if(section){section.focus({preventScroll:true});}}));
+anchors.forEach(a=>a.addEventListener('click',()=>{const href=a.getAttribute('href'),section=href?.startsWith('#')?document.querySelector(href):null;setOpen(false);if(section){section.focus({preventScroll:true});}}));
 document.addEventListener('focusin',e=>{if(toggle.getAttribute('aria-expanded')==='true'&&!menu.contains(e.target)&&e.target!==toggle)setOpen(false)});
 const reveal=[...document.querySelectorAll('.reveal')],identity=document.querySelector('.identity');
 const clamp=v=>Math.min(1,Math.max(0,v));

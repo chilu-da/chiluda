@@ -52,3 +52,22 @@ for (const [,fontPath,weight,range] of zenFaces) {
 }
 assert(read('fonts/ZenKakuGothicNew-OFL.txt').toString().includes('SIL Open Font License, Version 1.1'));
 console.log('Local Japanese font coverage verified.');
+
+// Theme is a shared pre-paint bootstrap, not a settings-only cosmetic switch.
+const themePath = '/scripts/theme.js';
+const assertBootstrap = (document, name) => {
+  const script = document.indexOf('src="' + themePath);
+  const style = document.indexOf('rel="stylesheet"');
+  assert(script >= 0 && style >= 0 && script < style, 'Missing pre-paint theme: ' + name);
+};
+assertBootstrap(html, 'Home');
+assert(html.includes('href="/settings/"') && html.includes('>Settings</a>'), 'Missing Settings menu link');
+for (const work of works) assertBootstrap(read('works/' + work.slug + '/index.html').toString(), work.slug);
+const settings = read('settings/index.html').toString();
+assertBootstrap(settings, 'Settings');
+assert(settings.includes('<daylight-mode'), 'Missing daylight mode component');
+assert(existsSync('public/scripts/daylight.js') && existsSync('public/scripts/work-icons.js'));
+for (const [,path] of settings.matchAll(/(?:href|src)="\/([^/"?#][^"?#]*)/g)) {
+  assert(existsSync('public/' + path), 'Missing settings resource: ' + path);
+}
+console.log('Shared portfolio theme, settings entry point and all detail bootstraps verified.');

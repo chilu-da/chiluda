@@ -58,11 +58,12 @@ for w in works:
 <html lang="ja" data-theme="dark"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark"><meta name="theme-color" content="#1f2021">
+<script src="/scripts/theme.js?v=21"></script>
 <title>{title} | Chiluda</title><meta name="description" content="{desc}">
 <link rel="canonical" href="{canonical}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Chiluda"><meta property="og:url" content="{canonical}"><meta property="og:title" content="{title} | Chiluda"><meta property="og:description" content="{desc}"><meta property="og:image" content="https://chilu.dev{preview}"><meta property="og:image:alt" content="{title}の画面">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://chilu.dev{preview}">
-<link rel="stylesheet" href="/styles/site.css?v=works17"><link rel="stylesheet" href="/styles/work.css?v=18">
+<link rel="stylesheet" href="/styles/site.css?v=theme21"><link rel="stylesheet" href="/styles/work.css?v=theme21">
 {icons}
 </head><body><main class="work-detail">
 <nav aria-label="作品ナビゲーション"><a class="back-link" href="/#work-{slug}" data-work-back>Works <span aria-hidden="true">&gt;</span></a></nav>
