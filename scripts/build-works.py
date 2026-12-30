@@ -70,7 +70,7 @@ for w in works:
 <figure class="work-preview"><img src="{preview}" alt="{alt}" fetchpriority="high" decoding="async">{note}</figure>
 <div class="work-facts"><span class="public-date" lang="en">Public / {stamp}</span>{state}</div>
 <div class="work-excerpt">{excerpt}{readmelink}</div>
-<a class="visit" href="{link}">作品を開く <span aria-hidden="true">&gt;</span></a>
+<a class="visit" href="{link}">Visit <span aria-hidden="true">&gt;</span></a>
 </main><script defer src="/scripts/work-nav.js?v=1"></script></body></html>
 '''
     write(public / dest.lstrip('/') / 'index.html',html)
