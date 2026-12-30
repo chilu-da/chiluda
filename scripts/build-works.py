@@ -52,7 +52,7 @@ for w in works:
         excerpt = '<blockquote>'+''.join('<p>'+escape(p.strip())+'</p>' for p in readme.strip().split('\n\n') if p.strip())+'</blockquote>'
     else:
         excerpt = '<p class="unavailable">公開されているREADMEの紹介文はありません。</p>'
-    readmelink = f'<a class="source" href="{url(w["readmeUrl"])}">READMEを読む <span aria-hidden="true">&gt;</span></a>' if w.get("readmeUrl") else ''
+    readmelink = f'<a class="source" href="{url(w["readmeUrl"])}">Github <span aria-hidden="true">&gt;</span></a>' if w.get("readmeUrl") else ''
     state = f'<span class="state" lang="en">{status}</span>'
     html = f'''<!doctype html>
 <html lang="ja" data-theme="dark"><head>
