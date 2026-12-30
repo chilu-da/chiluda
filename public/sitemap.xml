@@ -1,4 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://chilu.dev/</loc></url>
+  <url><loc>https://chilu.dev/works/plot/</loc></url>
+  <url><loc>https://chilu.dev/works/ui-library/</loc></url>
+  <url><loc>https://chilu.dev/works/rerecite/</loc></url>
+  <url><loc>https://chilu.dev/works/tier-table/</loc></url>
+  <url><loc>https://chilu.dev/works/site-uploader/</loc></url>
+  <url><loc>https://chilu.dev/works/audio-acoustic/</loc></url>
+  <url><loc>https://chilu.dev/works/material-expressive/</loc></url>
+  <url><loc>https://chilu.dev/works/ios-canvas/</loc></url>
+  <url><loc>https://chilu.dev/works/liquid-glass/</loc></url>
+  <url><loc>https://chilu.dev/works/math-shuttle/</loc></url>
+  <url><loc>https://chilu.dev/works/verb-practice/</loc></url>
+  <url><loc>https://chilu.dev/works/expo-reservation/</loc></url>
 </urlset>

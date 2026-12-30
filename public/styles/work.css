@@ -1,0 +1,15 @@
+.work-detail{max-width:1080px;margin-inline:auto;padding:clamp(18px,4vw,52px) max(22px,env(safe-area-inset-left)) max(64px,env(safe-area-inset-bottom));overflow-wrap:anywhere}
+.work-detail nav{display:flex}
+.back-link,.source{display:inline-flex;min-height:44px;align-items:center;gap:.55em}
+.back-link{color:var(--muted)}.back-link:hover,.source:hover{color:var(--fg)}
+.work-detail h1{margin:clamp(23px,4vw,55px) 0 clamp(20px,3vw,36px);font-size:clamp(32px,6.8vw,72px);font-weight:500;line-height:1.15;letter-spacing:-.035em;text-wrap:balance}
+.work-preview{margin:0}.work-preview figcaption{color:var(--muted);font-size:14px;margin-top:8px}
+.work-preview img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.work-facts{margin:clamp(25px,4vw,46px) 0 0;display:flex;flex-wrap:wrap;gap:24px clamp(40px,8vw,96px);padding-bottom:24px;border-bottom:1px solid var(--line)}
+.work-facts dt{font-size:14px;color:var(--muted)}.work-facts dd{margin:3px 0 0;min-height:30px;display:flex;align-items:center;font-size:19px}
+.work-facts .source{min-height:44px;text-decoration:underline;text-underline-offset:.25em}
+.state{font-size:17px;display:inline-flex;align-items:center;gap:.48em}.state::before{content:"";width:.42em;height:.42em;border-radius:50%;background:var(--fg)}.experimental::before{background:var(--accent)}
+.work-excerpt{max-width:75ch;margin-block:clamp(25px,4vw,46px) 24px}.work-excerpt h2{margin:0 0 12px;font-weight:500;font-size:24px}.work-excerpt blockquote{margin:0;line-height:1.9}.work-excerpt p{margin:0 0 .6em}.work-excerpt .source,.unavailable{color:var(--muted)}.source:hover{text-decoration:underline}
+.visit{display:inline-flex;align-items:center;gap:1em;min-height:48px;padding:8px 22px;border-radius:8px;background:var(--fg);color:var(--bg);font-weight:500}.visit:hover{background:var(--accent)}
+@media(min-width:700px){.work-detail{padding-inline:44px}}
+@media(forced-colors:active){.visit,.state::before{border:1px solid ButtonText}}

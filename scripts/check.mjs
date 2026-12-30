@@ -22,7 +22,20 @@ const style = read('styles/site.css').toString();
 assert(style.includes('font-family:"Jost","Zen Kaku Gothic New","Noto Sans JP"'));
 const zenFaces = [...style.matchAll(/@font-face\{font-family:"Zen Kaku Gothic New";src:url\("\/([^"]+)"\) format\("woff2"\);font-style:normal;font-weight:(\d+);font-display:swap;unicode-range:([^}]+)\}/g)];
 assert.deepEqual(zenFaces.map(m => m[2]), ['400','500']);
-const corpus = html + read('scripts/site.js').toString() + style;
+const works = JSON.parse(readFileSync('data/works.json','utf8'));
+assert.equal(new Set(works.map(w=>w.slug)).size,12);
+let detailText='';
+for (const work of works) {
+  const route='/works/'+work.slug+'/';
+  assert(html.includes('href="'+route+'" id="work-'+work.slug+'"'));
+  const detail=read(route.slice(1)+'index.html').toString();
+  assert(detail.includes('href="'+work.url+'"') && detail.includes('https://chilu.dev'+route));
+  assert(read('sitemap.xml').includes('https://chilu.dev'+route));
+  const img=read('images/previews/'+work.slug+'.webp');
+  assert.equal(img.subarray(8,12).toString(),'WEBP');
+  detailText+=detail;
+}
+const corpus = detailText + html + read('scripts/site.js').toString() + style;
 const japanese = [...new Set([...corpus].filter(c => c.codePointAt(0) >= 0x3000))];
 for (const [,fontPath,weight,range] of zenFaces) {
   assert(read(fontPath).subarray(0,4).equals(Buffer.from('wOF2')), fontPath);

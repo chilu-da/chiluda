@@ -18,6 +18,7 @@ public = root / 'public'
 source = Path(sys.argv[1])
 text = html.unescape(''.join((public / name).read_text(encoding='utf-8') for name in
                            ('index.html', 'scripts/site.js', 'styles/site.css')))
+text += html.unescape(''.join(p.read_text() for p in (public / 'works').glob('*/index.html')))
 # Preserve all non-Latin content in the published page and scripted labels.
 # Include kana, full-width and Japanese punctuation used in future small edits.
 used = {ord(ch) for ch in text if ord(ch) >= 0x3000}

@@ -2,6 +2,6 @@
   "name": "chiluda-portfolio",
   "private": true,
   "version": "1.0.0",
-  "scripts": { "check": "node --check public/scripts/site.js && node scripts/check.mjs", "deploy": "wrangler deploy" },
+  "scripts": { "check": "python3 scripts/build-works.py --check && node --check public/scripts/work-nav.js && node --check public/scripts/site.js && node scripts/check.mjs", "deploy": "wrangler deploy" },
   "devDependencies": { "wrangler": "4.177.0" }
 }
