@@ -64,7 +64,8 @@
     root.style.setProperty('--chiluda-icon-raised',cssRgb(raised));
     root.style.setProperty('--chiluda-icon-edge',cssRgb(edge));
     root.dataset.workIcons = dark ? 'original' : 'themed';
-    root.dataset.workIconsBrandEdge = contrast(BRAND,bg)<3 ? 'yes' : 'no';
+    // Keep the original blue shapes unoutlined on light surfaces.
+    root.dataset.workIconsBrandEdge = theme.colorScheme !== 'light' && contrast(BRAND,bg)<3 ? 'yes' : 'no';
   }
     const style = document.createElement('style');
     style.textContent = `
