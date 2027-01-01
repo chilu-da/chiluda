@@ -66,6 +66,15 @@ for (const work of works) assertBootstrap(read('works/' + work.slug + '/index.ht
 const settings = read('settings/index.html').toString();
 assertBootstrap(settings, 'Settings');
 assert(settings.includes('<daylight-mode'), 'Missing daylight mode component');
+assert(settings.includes('<h1 class="page-title" id="settings-title" lang="en">Settings</h1>'));
+assert(settings.includes('<h2 id="mode-title">モード</h2>'));
+assert(!settings.includes('settings-back'));
+const menuLinks = document => [...document.match(/<aside class="menu"[\s\S]*?<\/aside>/)[0].matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(m => [m[1].replace(/^#/, '/#'), m[2]]);
+assert.deepEqual(menuLinks(settings), menuLinks(html));
+assert(settings.includes('href="/settings/" aria-current="location"'));
+assert(settings.match(/<button class="menu-toggle"[^>]*aria-expanded="false"[^>]*aria-controls="menu"/));
+assert(settings.includes('<aside class="menu" id="menu" inert'));
+new Function(read('scripts/settings.js').toString()); // Parse the settings controller without running it.
 assert(existsSync('public/scripts/daylight.js') && existsSync('public/scripts/work-icons.js'));
 for (const [,path] of settings.matchAll(/(?:href|src)="\/([^/"?#][^"?#]*)/g)) {
   assert(existsSync('public/' + path), 'Missing settings resource: ' + path);

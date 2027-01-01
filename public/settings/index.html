@@ -6,7 +6,7 @@
 <title>Settings | Chiluda</title>
 <script src="/scripts/theme.js?v=21"></script>
 <link rel="stylesheet" href="/styles/site.css?v=theme21">
-<link rel="stylesheet" href="/styles/settings.css?v=1">
+<link rel="stylesheet" href="/styles/settings.css?v=25">
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon-b2c309be63.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-b2c309be63-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-b2c309be63-32.png">
@@ -16,13 +16,16 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-736f71ce1d.png">
 </head>
 <body class="settings-view">
-<nav class="settings-navigation shell" aria-label="Navigation">
-<a class="settings-back" href="/" lang="en"><span aria-hidden="true">&lt;</span> Home</a>
-</nav>
-<main class="settings-main" aria-labelledby="mode-title">
-<h1 id="mode-title">モード</h1>
+<button class="menu-toggle" type="button" id="menu-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="menu"><span class="menu-glyph" aria-hidden="true"><span></span><span></span><span></span></span></button>
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+<aside class="menu" id="menu" inert aria-label="メニュー"><p class="wordmark"><img src="/images/brand/wordmark.svg" alt="Chiluda" width="132" height="40"></p><nav aria-label="ページ内ナビゲーション"><a href="/#home" lang="en">Home</a><a href="/#works" lang="en">Works</a><a href="/#skills" lang="en">Tools</a><a href="/#abilities" lang="en">Skills</a><a href="/#links" lang="en">Links</a><a href="/settings/" aria-current="location" lang="en">Settings</a></nav></aside>
+<main class="settings-main" aria-labelledby="settings-title">
+<h1 class="page-title" id="settings-title" lang="en">Settings</h1>
+<section class="settings-mode" aria-labelledby="mode-title">
+<h2 id="mode-title">モード</h2>
 <daylight-mode value="1"></daylight-mode>
+</section>
 </main>
-<script src="/scripts/settings.js?v=1"></script>
+<script src="/scripts/settings.js?v=25"></script>
 <script defer src="/scripts/daylight.js?v=21"></script>
 </body></html>

@@ -1,4 +1,30 @@
 (() => {
+  // Use the same menu markup, states and dismissal behavior as the home page.
+  const toggle = document.getElementById('menu-toggle'), menu = document.getElementById('menu'), scrim = document.getElementById('scrim');
+  if (toggle && menu && scrim) {
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+    const setOpen = open => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+      menu.inert = !open;
+      menu.classList.toggle('open', open);
+      scrim.classList.toggle('open', open);
+    };
+    toggle.addEventListener('click', () => setOpen(!isOpen()));
+    scrim.addEventListener('click', () => { setOpen(false); toggle.focus(); });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && isOpen()) { setOpen(false); toggle.focus(); }
+    });
+    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', event => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      setOpen(false);
+      if (link.getAttribute('aria-current') === 'location') { event.preventDefault(); toggle.focus(); }
+    }));
+    document.addEventListener('focusin', event => {
+      if (isOpen() && !menu.contains(event.target) && event.target !== toggle) setOpen(false);
+    });
+  }
+
   const mode = document.querySelector('daylight-mode');
   const theme = window.chiludaTheme;
   if (!mode || !theme) return;
