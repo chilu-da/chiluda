@@ -99,3 +99,45 @@ for (const [,path] of settings.matchAll(/(?:href|src)="\/([^/"?#][^"?#]*)/g)) {
   assert(existsSync('public/' + path), 'Missing settings resource: ' + path);
 }
 console.log('Shared portfolio theme, settings entry point and all detail bootstraps verified.');
+
+// Every answer-ready description must match visible, no-JavaScript content.
+// Distinguish the app's real URL from the portfolio page describing the app.
+const reference = 'https://chilu.dev/';
+const htmlEscape = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#x27;');
+const list = graph['@graph'].find(node => node['@id']===reference+'#works');
+assert.equal(list['@type'],'ItemList');
+assert.equal(list.numberOfItems,works.length);
+assert.deepEqual(list.itemListElement.map(entry=>[entry.position,entry.name,entry.url]),
+  works.map((work,i)=>[i+1,work.name,reference+'works/'+work.slug+'/']));
+assert.equal(graph['@graph'].find(x=>x['@type']==='ProfilePage').mentions['@id'],list['@id']);
+for (const work of works) {
+  const canonical = reference+'works/'+work.slug+'/';
+  const page = read('works/'+work.slug+'/index.html').toString();
+  const scripts = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.equal(scripts.length,1,work.slug);
+  const json = JSON.parse(scripts[0][1]);
+  assert.equal(json['@context'],'https://schema.org');
+  const nodes = json['@graph'];
+  assert.equal(new Set(nodes.map(x=>x['@id'])).size,nodes.length);
+  const web = nodes.find(node=>node['@type']==='WebPage');
+  const app = nodes.find(node=>node['@id']===web.mainEntity['@id']);
+  assert.equal(web.url,canonical);
+  assert.equal(web.isPartOf['@id'],reference+'#website');
+  assert.equal(app.url,work.url);
+  assert.equal(app.mainEntityOfPage['@id'],web['@id']);
+  assert.equal(app.creator['@id'],reference+'#chiluda');
+  assert.equal(app.name,work.name);
+  assert.equal(app.description,web.description);
+  assert.equal(app.description,work.summary);
+  assert([app['@type']].flat().includes('WebApplication'));
+  assert.equal([app['@type']].flat().includes('VideoGame'),['math-shuttle','expo-reservation'].includes(work.slug));
+  assert.equal(app.datePublished,work.releaseDate??undefined,'Do not use observed public date as release date');
+  assert(page.includes('<link rel="canonical" href="'+canonical+'">'));
+  assert(page.includes('<meta name="description" content="'+htmlEscape(work.summary)+'">'));
+  const visible = page.split('<main class="work-detail">')[1].split('</main>')[0];
+  assert(visible.includes('<p>'+htmlEscape(work.summary)+'</p>') || visible.includes('<p class="work-summary">'+htmlEscape(work.summary)+'</p>'));
+  assert(visible.includes('<blockquote><p>'+htmlEscape(work.readme.split('\n\n')[0])+'</p>'));
+  assert(visible.includes('href="'+htmlEscape(work.url)+'"'));
+  assert(!('offers' in app || 'aggregateRating' in app || 'review' in app),'Do not manufacture prices or ratings');
+}
+console.log('12 static, source-backed app descriptions and linked structured data verified.');
