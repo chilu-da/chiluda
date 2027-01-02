@@ -56,6 +56,8 @@ const noticePages = noticeRoutes.map(slug => {
 });
 assert(noticePages[0].includes('/fonts/Jost-OFL.txt') && noticePages[0].includes('/fonts/ZenKakuGothicNew-OFL.txt'));
 assert(noticePages[0].includes('Alexandre Godreau') && noticePages[0].includes('iss072e068280'));
+assert(noticePages[1].includes('Cloudflare Web Analytics') && noticePages[1].includes('https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/'));
+assert(noticePages[1].includes('https://www.cloudflare.com/web-analytics/'));
 const corpus = noticePages.join('') + detailText + html + read('scripts/site.js').toString() + style;
 const japanese = [...new Set([...corpus].filter(c => c.codePointAt(0) >= 0x3000))];
 for (const [,fontPath,weight,range] of zenFaces) {
