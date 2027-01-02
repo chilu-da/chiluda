@@ -11,7 +11,10 @@
     "verifiedPublicDate": "2026-12-24",
     "verifiedPublicSource": "https://github.com/chilu-da/plots/actions/runs/51609794690",
     "verifiedPublicBasis": "既存Workerへの再デプロイ",
-    "previewCaption": "Plotのログイン画面"
+    "previewCaption": "Plotのログイン画面",
+    "summary": "プロジェクトごとにタスク、メモ、ファイルをまとめるWebアプリです。同じアカウントで複数の端末から作業を続けられます。",
+    "summarySource": "https://github.com/chilu-da/plots/blob/main/README.md",
+    "schemaType": "WebApplication"
   },
   {
     "slug": "ui-library",
@@ -24,7 +27,10 @@
     "readmeUrl": "https://github.com/chilu-da/ui-library/blob/main/README.md",
     "verifiedPublicDate": "2026-12-23",
     "verifiedPublicSource": "https://github.com/chilu-da/ui-library/commit/d2203cccc9bf5d5a8a4c613703ab35c365cb0bb4",
-    "verifiedPublicBasis": "READMEへの本番URL掲載"
+    "verifiedPublicBasis": "READMEへの本番URL掲載",
+    "summary": "UIの名前と使い方を調べる日本語の図鑑です。検索やカテゴリで部品を探し、操作例を試して比較できます。",
+    "summarySource": "https://github.com/chilu-da/ui-library/blob/main/README.md",
+    "schemaType": "WebApplication"
   },
   {
     "slug": "rerecite",
@@ -37,7 +43,10 @@
     "readmeUrl": "https://github.com/chilu-da/rerecite/blob/main/README.md",
     "verifiedPublicDate": "2026-12-25",
     "verifiedPublicSource": "https://github.com/chilu-da/rerecite/commit/78a4d744833e4cca2ac6d11b32da89726f39425f",
-    "verifiedPublicBasis": "旧名・暗記丸の公開URL掲載"
+    "verifiedPublicBasis": "旧名・暗記丸の公開URL掲載",
+    "summary": "スピーチやプレゼンの原稿を一文ずつ覚える練習アプリです。声に出した言葉を文字で確認し、原稿との一致率を確かめられます。",
+    "summarySource": "https://github.com/chilu-da/rerecite/blob/main/README.md",
+    "schemaType": "WebApplication"
   },
   {
     "slug": "tier-table",
@@ -50,7 +59,10 @@
     "readmeUrl": "https://github.com/chilu-da/tier-table/blob/main/README.md",
     "verifiedPublicDate": "2026-12-20",
     "verifiedPublicSource": "https://github.com/chilu-da/tier-table/actions/runs/50552749240",
-    "verifiedPublicBasis": "既存Workerへの再公開"
+    "verifiedPublicBasis": "既存Workerへの再公開",
+    "summary": "項目をランク別に並べてTier表を作るツールです。完成した表をMarkdownやPNGで書き出したり、リンクで共有したりできます。",
+    "summarySource": "https://github.com/chilu-da/tier-table/blob/main/README.md",
+    "schemaType": "WebApplication"
   },
   {
     "slug": "site-uploader",
@@ -63,7 +75,10 @@
     "readmeUrl": "https://github.com/chilu-da/site-uploader/blob/main/README.md",
     "verifiedPublicDate": "2026-12-27",
     "verifiedPublicSource": "https://github.com/chilu-da/site-uploader/actions/runs/52023994656",
-    "verifiedPublicBasis": "chilu.devへの移行デプロイ"
+    "verifiedPublicBasis": "chilu.devへの移行デプロイ",
+    "summary": "HTMLファイルや静的サイトをまとめたZIPをアップロードして、共有リンクを発行するツールです。公開期間は1〜100日から選べます。",
+    "summarySource": "https://github.com/chilu-da/site-uploader/blob/main/README.md",
+    "schemaType": "WebApplication"
   },
   {
     "slug": "audio-acoustic",
@@ -76,7 +91,10 @@
     "readmeUrl": "https://github.com/chilu-da/audio-acoustic-app/blob/main/README.md",
     "verifiedPublicDate": "2026-12-29",
     "verifiedPublicSource": "https://github.com/chilu-da/chiluda/blob/316781e6/public/index.html#works",
-    "verifiedPublicBasis": "公開ポートフォリオへの実URL掲載"
+    "verifiedPublicBasis": "公開ポートフォリオへの実URL掲載",
+    "summary": "音声を読み込み、音の位置、10バンドEQ、コンプレッサー、ディレイ、リバーブを調整します。処理後の音声はWAVで書き出せます。",
+    "summarySource": "https://github.com/chilu-da/audio-acoustic-app/blob/main/README.md",
+    "schemaType": "WebApplication"
   },
   {
     "slug": "material-expressive",
@@ -87,7 +105,10 @@
     "releaseSource": "https://github.com/chilu-da/material-expressive/actions/runs/47320342564",
     "readme": "material使ったらかなり良い",
     "readmeUrl": "https://github.com/chilu-da/material-expressive/blob/main/README.md",
-    "releaseBasis": "GitHub Pages 初回公開"
+    "releaseBasis": "GitHub Pages 初回公開",
+    "summary": "Material 3 Expressiveを使った喫茶手帖です。訪れた店や注文したもの、感想を記録し、新しい順・古い順に見返せます。",
+    "summarySource": "https://material-test.chilu.dev/",
+    "schemaType": "WebApplication"
   },
   {
     "slug": "ios-canvas",
@@ -98,7 +119,10 @@
     "releaseSource": "https://github.com/chilu-da/ios-canvas/actions/runs/49072985715",
     "readme": "iOS 風の UI エディタです。",
     "readmeUrl": "https://github.com/chilu-da/ios-canvas/blob/main/README.md",
-    "releaseBasis": "GitHub Pages 初回公開"
+    "releaseBasis": "GitHub Pages 初回公開",
+    "summary": "iOS風の画面を部品の組み合わせで作るUIエディタです。全画面プレビューで操作を確かめ、作った画面をJSONで書き出せます。",
+    "summarySource": "https://github.com/chilu-da/ios-canvas/blob/main/README.md",
+    "schemaType": "WebApplication"
   },
   {
     "slug": "liquid-glass",
@@ -109,7 +133,10 @@
     "releaseSource": "https://github.com/chilu-da/liquid-glass-test/actions/runs/47313072364",
     "readme": "UIを研究",
     "readmeUrl": "https://github.com/chilu-da/liquid-glass-test/blob/main/README.md",
-    "releaseBasis": "GitHub Pages 初回公開"
+    "releaseBasis": "GitHub Pages 初回公開",
+    "summary": "Liquid Glass風のUI部品を試せる実験用のボードです。部品を追加して並べ替え、編集とプレビューを切り替えられます。",
+    "summarySource": "https://chilu-da.github.io/liquid-glass-test/",
+    "schemaType": "WebApplication"
   },
   {
     "slug": "math-shuttle",
@@ -120,7 +147,13 @@
     "releaseSource": "https://github.com/chilu-da/math-shuttle-run/actions/runs/49064717105",
     "readme": "画面は React、Tailwind CSS 4、shadcn/ui（New York v4レジストリ）で構成しています。",
     "readmeUrl": "https://github.com/chilu-da/math-shuttle-run/blob/main/README.md",
-    "releaseBasis": "GitHub Pages 初回公開"
+    "releaseBasis": "GitHub Pages 初回公開",
+    "summary": "制限時間内に四則計算を解き続けるゲームです。レベルが上がるほど持ち時間が短くなり、2問続けて時間切れになると終了します。",
+    "summarySource": "https://chilu-da.github.io/math-shuttle-run/",
+    "schemaType": [
+      "WebApplication",
+      "VideoGame"
+    ]
   },
   {
     "slug": "verb-practice",
@@ -133,7 +166,10 @@
     "readmeUrl": "https://github.com/chilu-da/verb_practice/blob/main/README.md",
     "verifiedPublicDate": "2026-02-06",
     "verifiedPublicSource": "https://github.com/chilu-da/verb_practice/deployments/github-pages",
-    "verifiedPublicBasis": "最古のGitHub Pages配信記録（JST）"
+    "verifiedPublicBasis": "最古のGitHub Pages配信記録（JST）",
+    "summary": "英語の不規則動詞の原形・過去形・過去分詞を練習できます。単語を検索してお気に入りに登録し、成績を見返せます。",
+    "summarySource": "https://github.com/chilu-da/verb_practice/blob/main/README.md",
+    "schemaType": "WebApplication"
   },
   {
     "slug": "expo-reservation",
@@ -146,6 +182,12 @@
     "readmeUrl": "https://github.com/chilu-da/expo_reservation_app/blob/main/README.md",
     "verifiedPublicDate": "2025-10-19",
     "verifiedPublicSource": "https://github.com/chilu-da/expo_reservation_app/deployments/github-pages",
-    "verifiedPublicBasis": "最古のGitHub Pages配信記録（JST）"
+    "verifiedPublicBasis": "最古のGitHub Pages配信記録（JST）",
+    "summary": "大阪・関西万博の入場予約を模したゲームです。来場日時と入場ゲートを選ぶ流れを体験できます。実際の予約は行われません。",
+    "summarySource": "https://github.com/chilu-da/expo_reservation_app/blob/main/README.md",
+    "schemaType": [
+      "WebApplication",
+      "VideoGame"
+    ]
   }
 ]
