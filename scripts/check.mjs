@@ -40,7 +40,23 @@ for (const work of works) {
   assert.equal((detail.match(/aria-hidden="true">&gt;<\/span>/g)||[]).length,3);
   detailText+=detail;
 }
-const corpus = detailText + html + read('scripts/site.js').toString() + style;
+const noticeRoutes = ['licenses', 'policies'];
+const noticePages = noticeRoutes.map(slug => {
+  const route = '/' + slug + '/';
+  const doc = read(slug + '/index.html').toString();
+  const title = slug[0].toUpperCase() + slug.slice(1);
+  assert(html.match(/<footer[\s\S]*?<\/footer>/)[0].includes('href="' + route + '"'));
+  assert(doc.includes('<h1 lang="en">' + title + '</h1>'));
+  assert(doc.includes('<link rel="canonical" href="https://chilu.dev' + route + '">'));
+  assert(doc.includes('href="/"') && doc.includes('href="/' + noticeRoutes.find(s => s !== slug) + '/"'));
+  assert(read('sitemap.xml').includes('<loc>https://chilu.dev' + route + '</loc>'));
+  for (const [,path] of doc.matchAll(/(?:href|src)="\/([^/"?#][^"?#]*)/g))
+    assert(existsSync('public/' + path), 'Missing ' + slug + ' resource: ' + path);
+  return doc;
+});
+assert(noticePages[0].includes('/fonts/Jost-OFL.txt') && noticePages[0].includes('/fonts/ZenKakuGothicNew-OFL.txt'));
+assert(noticePages[0].includes('Alexandre Godreau') && noticePages[0].includes('iss072e068280'));
+const corpus = noticePages.join('') + detailText + html + read('scripts/site.js').toString() + style;
 const japanese = [...new Set([...corpus].filter(c => c.codePointAt(0) >= 0x3000))];
 for (const [,fontPath,weight,range] of zenFaces) {
   assert(read(fontPath).subarray(0,4).equals(Buffer.from('wOF2')), fontPath);
@@ -61,6 +77,7 @@ const assertBootstrap = (document, name) => {
   assert(script >= 0 && style >= 0 && script < style, 'Missing pre-paint theme: ' + name);
 };
 assertBootstrap(html, 'Home');
+noticePages.forEach((doc, i) => assertBootstrap(doc, noticeRoutes[i]));
 assert(html.includes('href="/settings/"') && html.includes('>Settings</a>'), 'Missing Settings menu link');
 for (const work of works) assertBootstrap(read('works/' + work.slug + '/index.html').toString(), work.slug);
 const settings = read('settings/index.html').toString();

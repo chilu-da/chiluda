@@ -75,4 +75,5 @@ for w in works:
 </main><script defer src="/scripts/work-nav.js?v=1"></script></body></html>
 '''
     write(public / dest.lstrip('/') / 'index.html',html)
+locations.extend(['https://chilu.dev/licenses/', 'https://chilu.dev/policies/'])
 write(public/'sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{loc}</loc></url>\n' for loc in locations)+'</urlset>\n')
